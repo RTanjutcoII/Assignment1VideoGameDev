@@ -1,0 +1,63 @@
+[gd_scene load_steps=9 format=3 uid="uid://b44sl5w1550x0"]
+
+[ext_resource type="Script" uid="uid://svlec0yshvnm" path="res://scripts/protag.gd" id="1_dbhyc"]
+[ext_resource type="Texture2D" uid="uid://ci5nnvvbnl48c" path="res://assets/protag.png" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://vldrkcotdh8w" path="res://assets/protagParry.png" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://dtbrwlk4b3pr8" path="res://assets/protagDead.png" id="2_spw4g"]
+[ext_resource type="AudioStream" uid="uid://ct2i2df3hx8n3" path="res://assets/swing.mp3" id="4_bbiwp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqtel"]
+size = Vector2(65.5, 144.5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bbiwp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_spw4g")
+}],
+"loop": true,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_onrkg")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 10.0,
+"texture": ExtResource("2_i3pqv")
+}],
+"loop": true,
+"name": &"parry",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dbhyc"]
+size = Vector2(80, 66)
+
+[node name="Protag" type="CharacterBody2D" groups=["Player"]]
+script = ExtResource("1_dbhyc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1.75, -0.25)
+shape = SubResource("RectangleShape2D_hqtel")
+debug_color = Color(0.8835774, 0.27256933, 0.5027497, 0.41960785)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1.5, -7.5)
+scale = Vector2(0.68359375, 0.68359375)
+sprite_frames = SubResource("SpriteFrames_bbiwp")
+animation = &"death"
+
+[node name="SwingRange" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SwingRange"]
+position = Vector2(36, -17)
+shape = SubResource("RectangleShape2D_dbhyc")
+
+[node name="Swing" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_bbiwp")
